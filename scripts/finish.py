@@ -55,8 +55,14 @@ def finish(draft):
  master=target/'Monumental_Master_1440p.mp4'
  encode(src,master,overlay(1440),15);probe(master)
  silent=target/'Monumental_Sin_Narracion_1440p.mp4'
- if not silent.exists():os.link(master,silent)
+ if silent.exists() and silent.samefile(master):pass
+ else:
+  dup=target/'alias.tmp.mp4'
+  if not dup.exists():os.link(master,dup)
+  dup.replace(silent)
  for file,h,crf in [(preview,720,24),(target/'Monumental_Social_1440p.mp4',1440,20)]:
   encode(['-i',str(master)],file,'scale=-2:'+str(h),crf,'veryfast');probe(file)
+ run(sys.executable,'scripts/stills.py')
  run(sys.executable,'scripts/social.py')
+ run(sys.executable,'scripts/review.py',str(master))
 if __name__=='__main__':finish('draft' in sys.argv)

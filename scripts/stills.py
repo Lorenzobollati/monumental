@@ -14,6 +14,6 @@ d.rectangle((54,553,65,669),fill='#ec2236')
 for y,t,size in [(540,'MONUMENTAL',89),(639,'1935 — 2026     /     LORENZO BOLLATI',25)]:
  d.text((86,y),t,fill='white',font=ImageFont.truetype('arialbd.ttf',size))
 im.save(out/'YouTube.jpg',quality=94)
-for t in [1,13,18,28,40,52,58,64,72,78,84,89,93,98,104,112,121,128,134,139,145,149]:
+for t in [1,13,18,28,40,52,58,64,71,72,78,84,89,93,98,104,112,121,128,134,139,145,149]:
  im=Image.open(frame(t));im.thumbnail((1760,990));im.save('website/%03d.webp'%t,quality=89)
 

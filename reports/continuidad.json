@@ -1,0 +1,75 @@
+{
+  "schema": "animation_contact_sheet_report.v1",
+  "frames": [
+    "checkpoints/qhd/f0822.jpg",
+    "checkpoints/qhd/f0823.jpg",
+    "checkpoints/qhd/f0824.jpg",
+    "checkpoints/qhd/f0825.jpg",
+    "checkpoints/qhd/f0826.jpg",
+    "checkpoints/qhd/f0827.jpg",
+    "checkpoints/qhd/f0828.jpg",
+    "checkpoints/qhd/f0829.jpg",
+    "checkpoints/qhd/f0830.jpg",
+    "checkpoints/qhd/f0831.jpg",
+    "checkpoints/qhd/f0832.jpg",
+    "checkpoints/qhd/f0833.jpg"
+  ],
+  "frame_diff": [
+    {
+      "from": "f0822.jpg",
+      "to": "f0823.jpg",
+      "mean_rgb_diff": 2.61350169994213
+    },
+    {
+      "from": "f0823.jpg",
+      "to": "f0824.jpg",
+      "mean_rgb_diff": 2.623653880931713
+    },
+    {
+      "from": "f0824.jpg",
+      "to": "f0825.jpg",
+      "mean_rgb_diff": 2.6265963179976852
+    },
+    {
+      "from": "f0825.jpg",
+      "to": "f0826.jpg",
+      "mean_rgb_diff": 2.632988642939815
+    },
+    {
+      "from": "f0826.jpg",
+      "to": "f0827.jpg",
+      "mean_rgb_diff": 2.637533004195602
+    },
+    {
+      "from": "f0827.jpg",
+      "to": "f0828.jpg",
+      "mean_rgb_diff": 2.6376832863136577
+    },
+    {
+      "from": "f0828.jpg",
+      "to": "f0829.jpg",
+      "mean_rgb_diff": 2.646833224826389
+    },
+    {
+      "from": "f0829.jpg",
+      "to": "f0830.jpg",
+      "mean_rgb_diff": 2.655246039496528
+    },
+    {
+      "from": "f0830.jpg",
+      "to": "f0831.jpg",
+      "mean_rgb_diff": 2.6604648618344906
+    },
+    {
+      "from": "f0831.jpg",
+      "to": "f0832.jpg",
+      "mean_rgb_diff": 2.6691571723090277
+    },
+    {
+      "from": "f0832.jpg",
+      "to": "f0833.jpg",
+      "mean_rgb_diff": 2.676727611400463
+    }
+  ],
+  "warnings": []
+}

@@ -9,3 +9,5 @@ Dirección del proyecto y autoría solicitada · Lorenzo Bollati. Desarrollo asi
 **Project credits** · Lorenzo Bollati. AI-assisted research, scripts and production with Codex, Blender, Python, NumPy, Pillow and FFmpeg. Original synthesized score cleared for release with the film and its promotional edits. MIT applies to source code only. Other media rights reserved where applicable. No third-party photography, music or models included. Independent work with no club endorsement.
 
 **Referencias de presentación** · [Casa de Llum, Krish Nerkar](https://github.com/krishnerkar/sagrada-familia) y el formato explicativo de cortos tridimensionales de Zack D. Films. Todo el material visual de la película se generó para este proyecto.
+ 
+**Visor web / Web viewer** · Three.js r169, Copyright 2010–2024 Three.js authors. [MIT](website/THREE-LICENSE.txt). Se distribuye sin cambios. Las mallas se extraen de los estudios de Blender con scripts/webmesh.py.

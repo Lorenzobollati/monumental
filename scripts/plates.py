@@ -7,7 +7,7 @@ def plate(k):
  urls=Path('references/'+k+'.img').read_text('utf8').splitlines()
  def one(t):
   i,u=t
-  if not u or u.startswith('data:'):return
+  if not u or u.startswith('data:') or (k=='a0' and i>8) or (k=='o0' and i not in range(1,12)):return
   try:
    p=Path(('historical_photos' if k=='o0' else 'blueprints' if k=='a0' else 'references')+'/'+k+'-'+str(i)+'.jpg')
    if not p.exists():
@@ -22,3 +22,4 @@ def plate(k):
   x=n%4*220;y=n//4*150;out.paste(im,(x,y));d.text((x,y+131),k+str(i))
  out.save('references/'+k+'-sheet.jpg')
 for k in ['o0','a0','d0','m3','k0']:plate(k)
+

@@ -1,0 +1,3 @@
+# Criterios
+Se estudió la revisión 71d87cc de Casa de Llum de Krish Nerkar, su sitio, catálogo histórico, registro UV, creu.py y herramientas de índice. Adoptamos referencias por clave, cámara repetible, separación de estudios y película e identificación de aproximaciones. Sin reutilizar código, imágenes, música ni geometría. El catálogo de cortos de Zack D. Films (How Microwaves Work) orientó el paso de una pregunta visible al mecanismo interno. No se dispuso del metraje para análisis plano por plano.
+Se acredita Codex y Blender. No se puede certificar el identificador de modelo solicitado. Sin voces ni servicios externos de pago. No se publica material de referencia.

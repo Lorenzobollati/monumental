@@ -1,0 +1,6 @@
+# Dos circuitos
+A. Testimonio del coordinador del campo (ab1, 21/07/2021), contrastado con af4 página impresa 65 y c0. La pista impedía acercar las gradas. Bajar la superficie 1,80 m obligó a tratar la napa. Desde 1/9/2020 trabajaron tres retroexcavadoras y una docena de camiones. Unos 35.000 m³ según el coordinador. El fondo llegó a 3 m bajo el césped anterior. No confundir con los 17.000 m³ previstos para otra obra en 2026.
+1. Grava de 30 cm con tubos ranurados de 250 mm entre geotextiles y descarga por gravedad a dos cámaras. Sobre ella, suelo compactado de 50 cm promedio. No se conoce cota absoluta de la napa ni curva de bombeo. La prensa (ab2) describe fosas. Se limita el recorrido representado a la captación.
+2. Drenaje deportivo SIS Air con succión e inyección, climatización de raíces SIS Heat, grava, arena y arena con turba. Riego independiente con 35 rotores y bombas de velocidad variable. El bombeo del sistema anterior desde la fosa no es evidencia de idéntica instalación nueva.
+3. Bermuda Celebration con refuerzo cosido SIS Grass y resiembra de ryegrass en invierno. Superficie híbrida 111 × 74 m, límites de juego 105 × 68 m.
+C. Sección didáctica con separación vertical exagerada, trazas, diámetros de la red superior, raíz, espesores no publicados y flujo ilustrativos. La napa fluctúa. Las gotas no miden caudales.

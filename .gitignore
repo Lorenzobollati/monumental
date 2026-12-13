@@ -1,0 +1,17 @@
+references/
+historical_photos/
+blueprints/
+geography/
+checkpoints/
+*.blend*
+*.mp4
+*.wav
+*.log
+*.tmp
+__pycache__/
+RENDER.json
+panel.html
+renders/
+previews/
+*.local.*
+

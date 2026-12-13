@@ -1,0 +1,4 @@
+# Evidence register
+[Annotated bibliography in Spanish](FUENTES.md) · [Machine-readable source table](sources/catalog.csv) · [Historical notebook](INVESTIGACION.md) · [Engineering](engineering/CORTE.md).
+
+Start with the club's [history](https://www.riverplate.com/estadio-monumental/), [2025 report, PDF page 41](https://www.riverplate.com/docs/socios/memoria-2025.pdf#page=41), [December construction reports](https://www.riverplate.com/expansion-updates-and-questions), the [Jorge Aslan interview](https://elequipo-deportea.com/wp-content/uploads/papers/EAM78.pdf#page=56) and the [field supervisor's account](https://groundsmansport.com/es/noticias-cesped-deportivo-profesionales/renovacion-del-monumental). Archive photographs and proposals are linked only. A indicates direct documentation, B visual inference or secondary evidence, C illustration or indirect context, D unresolved.

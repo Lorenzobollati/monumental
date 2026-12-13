@@ -132,6 +132,12 @@ for j in range(34):
  g.box((x,-137,-.29),(1.76,2,.59),glass)
 g.done('Estacionamiento',73)
 g=Mesh()
+for h in [3,6,9]:
+ g.box((33,149,h),(87,25,.58),con)
+ for i in range(-6,7):g.box((33+i*6.8,149,h-1.45),(.61,24,3),stone)
+ for y in [136.7,161.3]:g.box((33,y,h+.44),(87,.4,.93),chalk)
+g.done('Estacionamiento cubierto • esquema',71)
+g=Mesh()
 for i in range(5):
  for j in range(3):
   x=123+19*i;y=5+j*33;g.box((x,y,-1.75),(18,32,.1),earth)
@@ -217,6 +223,10 @@ def rail(g,a,d,x,y,z):
  for k in [0,.53,1.05]:g.rod(pt(a,x,y,z+k),pt(d,x,y,z+k),.052,steel,4)
  for i in [0,.5]:g.rod(pt(a+(d-a)*i,x,y,z),pt(a+(d-a)*i,x,y,z+1.05),.047,steel,4)
 # Four sectors of twenty bays. Parametric risers and landings.
+glyph={'R':[30,17,17,30,20,18,17],'I':[31,4,4,4,4,4,31],'V':[17,17,17,17,17,10,4],'E':[31,16,16,30,16,16,31],'P':[30,17,17,30,16,16,16],'L':[16,16,16,16,16,16,31],'A':[14,17,17,31,17,17,17],'T':[31,4,4,4,4,4,4],'C':[15,16,16,16,16,16,15],'1':[4,12,4,4,4,4,14],'9':[14,17,17,15,1,1,14],'0':[14,17,17,17,17,17,14],' ':[0]*7}
+def mark(word,col,row):
+ if 0<=row<7 and 0<=col<len(word)*6 and col%6<5:return glyph[word[col//6]][row] & (16>>(col%6))
+ return False
 B=80;step=tau/B
 for sector,name in enumerate(['San Martín','Sívori','Belgrano','Centenario']):
  group('03 • '+name)
@@ -255,7 +265,7 @@ for sector,name in enumerate(['San Martín','Sívori','Belgrano','Centenario']):
    strip(u,a,d,98,126,z+1,.5,1.4,con)
   u.done('Ménsulas y galerías',high-1.6 if north else f+3)
   for tier,(x,y,z,X,Y,Z,n,t) in enumerate([(53,90,.65,68,102,6.8,21,low),(66,99,8.3,77,109,12.6,13,low+.9),(74,100,14,104,128,32,40,high)]):
-   g=Mesh();old=Mesh();rows=[[],[],[]];hist=[];px=(X-x)/n;py=(Y-y)/n;pz=(Z-z)/n
+   g=Mesh();old=Mesh();rows=[[],[],[],[]];hist=[];px=(X-x)/n;py=(Y-y)/n;pz=(Z-z)/n
    for r in range(n):
     xx=x+r*px;yy=y+r*py;zz=z+r*pz
     width=math.hypot(xx*sin(mid),yy*cos(mid))*step
@@ -263,7 +273,7 @@ for sector,name in enumerate(['San Martín','Sívori','Belgrano','Centenario']):
     gap=(1.36 if mouth else .68)/width*step if stair else .00001
     for l,h in [(a,mid-gap),(mid+gap,d)]:
      panel(g,l,h,xx,yy,zz,xx+px,yy+py,zz,.66,con)
-     if tier==2 and r in range(16,21):panel(old,l,h,xx,yy,zz+.023,xx+px,yy+py,zz+.023,.04,red)
+     if tier==2 and (r<12 or 25<=r<36):panel(old,l,h,xx,yy,zz+.023,xx+px,yy+py,zz+.023,.04,red)
     if not mouth:
      panel(g,mid-gap,mid+gap,xx,yy,zz,xx+px,yy+py,zz,.65,stone if stair else con)
     elif r==3:
@@ -274,23 +284,34 @@ for sector,name in enumerate(['San Martín','Sívori','Belgrano','Centenario']):
      angle=a+step*(q+.5)/count
      if abs(angle-mid)<gap:continue
      pair=(pt(angle,xx+px*.48,yy+py*.48,zz+.01),angle-pi/2)
-     rows[1 if (r//3+j)%13==1 else 0].append(pair)
+     color=0
+     if tier==0 and sector==0:
+      colnum=int(39-angle*91)
+      if mark('RIVER   PLATE',colnum,(17-r)//2):color=2
+      elif 32<=colnum<45 and 7<=r<14:color=3 if 8<=r<=12 else 2
+      else:color=1
+     if tier==0 and sector==2 and r in range(9,13):color=3
+     rows[color].append(pair)
      if tier!=2 or sector%2==0:hist.append(pair)
    if tier:
-    strip(g,a,d,x+3,y+3,z-.48,.57,1.95,black)
+    strip(g,a,d,x+3,y+3,z-.48,.57,1.95,glass)
     strip(g,a,d,x-.07,y-.07,z-.8,.39,.53,stone)
    strip(g,a,d,x,y,z,.32,1.12,con);rail(g,a,d,x,y,z)
    if tier==2:strip(g,a,d,X,Y,Z+1,.45,1.5,con);rail(g,a,d,X,Y,Z+.8)
    g.done(['Baja','Media','Alta'][tier],t)
    change=129+sector*.65+j*.08+tier*.4
    if old.v:old.done('Franja',64,change)
-   if hist:chairs(hist,2 if j%10 not in (4,5) else 3,66+sector*.5,change)
-   for k in range(2):chairs(rows[k],k,change)
+   if hist:
+    if tier==2:
+     chairs([pair for pair in hist if 19.4<=pair[0][2]<25.25],2,64,change)
+     chairs([pair for pair in hist if pair[0][2]<19.4 or pair[0][2]>=25.25],3,64,change)
+    else:chairs(hist,2 if j%10 not in (4,5) else 3,64,change)
+   for k in range(4):chairs(rows[k],k,change)
   g=Mesh()
   strip(g,a,d,73,99,12.95,2,2.7,glass)
   strip(g,a,d,72.9,98.9,13.1,2,.24,chalk)
   for i in (0,.5):g.rod(pt(a+i*step,72.85,98.85,10.2),pt(a+i*step,72.85,98.85,13),.09,steel)
-  g.done('Palcos',125+j*.1 if sector%2 else 68)
+  g.done('Palcos',125+j*.1 if sector%2 else 71)
   g=Mesh();strip(g,a,d,65.8,98.8,8.45,.2,.9,red);g.done('Cinta perimetral',135)
   # apron fitted to a rounded rectangle at pitch edge
   def inside(t):
@@ -304,6 +325,14 @@ for sector,name in enumerate(['San Martín','Sívori','Belgrano','Centenario']):
    for p in v:p.z=-1.37+r*.115
    if sector==0 and j in (9,10) and r<12:continue
    g.solid([tuple(p-Vector((0,0,.35))) for p in v]+[tuple(p) for p in v],stone if sector%2 else con)
+   if sector%2:
+    for l in range(8):
+     ang=a+l*step/8;ang2=ang+step/8
+     x=int(12-(ang-sector*pi/2)*35)
+     if mark('1901' if sector==1 else 'CARP',x,11-r):
+      qv=[ip(ang,r),ip(ang,r+1),ip(ang2,r+1),ip(ang2,r)]
+      for p in qv:p.z=v[0].z+.021
+      g.quad(*qv,black)
    if j%2==0:g.rod(v[0],v[1],.19,chalk,4)
    if sector%2==0:
     count=int((v[0]-v[3]).length/.51)
@@ -348,19 +377,49 @@ for k in range(4):
   strip(g,t,t+step,99,127,11.2,.3,.65,red)
   strip(g,t,t+step,99,127,10.53,.3,.48,chalk)
   strip(g,t,t+step,99,127,17.7,.3,.62,chalk)
- g.done('Fajas exteriores',65)
+ g.done('Fajas exteriores',73)
 g=Mesh()
 for j in range(3):
  g.box((121,-j*12,2.7),(37,11,1.4),con)
  for x in [112,125,137]:g.box((x,-j*12,0),(1.2,8,5),stone)
 g.done('Acceso San Martín',65)
 g=Mesh()
+for i in range(35):
+ a=-pi*.5+pi*i/35;d=a+pi/35
+ g.quad((101,-12,3.52),(101+41*cos(a),-12+24*sin(a),3.52),(101+41*cos(d),-12+24*sin(d),3.52),(101,-12,3.53),pave)
+ g.rod((101+41*cos(a),-12+24*sin(a),3.52),(101+41*cos(d),-12+24*sin(d),3.52),.26,chalk)
+g.done('Plaza de acceso',65)
+g=Mesh()
 for x in [-11,11]:g.box((x,130,18),(1.9,2.8,40),con)
 g.box((0,129,36),(30,2,12),black);g.box((0,127.92,36),(28,.15,10),glass)
-g.done('Marcador norte',63)
-g=Mesh();g.box((0,127.7,36),(30,.24,12),chalk)
-for x in [-10,0,10]:g.box((x,127.5,36),(3,.22,9),red)
-g.done('Pantalla',135)
+g.done('Marcador norte',63,141)
+g=Mesh()
+for x in [-11,11]:g.box((x,130,16),(1.9,2.8,35),con)
+for z in [33,35]:g.rod((-12,130,z),(12,130,z),.22,steel)
+for i in range(12):g.rod((-12+2*i,130,33),(-10+2*i,130,35),.16,steel)
+g.done('Retiro de la pantalla • estructura',141,143.5)
+g=Mesh()
+for x in [-11,11]:g.box((x,130,12),(1.9,2.8,27 if x<0 else 22),con)
+for z in [26,28]:g.rod((-12,130,z),(0,130,z),.18,steel)
+for i in range(6):g.rod((-12+2*i,130,26),(-10+2*i,130,28),.11,steel)
+g.done('Diciembre • soporte remanente esquemático',143.5)
+g=Mesh()
+for i in range(8):
+ angle=(i-4)*step*.75;g.rod(pt(angle,95,120,26),pt(angle,95,120,36),.16,steel)
+g.done('San Martín • apoyos en montaje',143)
+g=Mesh()
+for i in range(13):
+ angle=2.73+i*.045 if i<7 else -.72+(i-7)*.064
+ x,y,z=pt(angle,112,138,-1.76)
+ g.rod((x,y,z),(x,y,-1.3),1.18,stone,12)
+g.done('Diciembre • pilotes indicativos',144)
+g=Mesh();g.box((0,127.76,36),(24,.12,8),glass)
+for x in range(-10,11):g.box((x,127.66,36),(1,.07,1.25),red)
+g.done('Panel digital',76.3,135)
+g=Mesh();g.box((0,127.7,36),(30,.24,12),black)
+g.box((0,127.5,36),(28,.22,9),chalk)
+for j in range(26):g.box((-12.5+j,127.3,32.6+j*.265),(1.01,.19,2),red)
+g.done('Pantalla',135,141)
 g=Mesh()
 for j in range(80):
  a=j*step;d=a+step
@@ -414,7 +473,7 @@ for i in range(11):
  for j in range(3):
   p=Vector((x+2,y+j*1.2,3*j+.1))
   g.rod(p,p+Vector((0,0,.85)),.19,black);g.rod(p+Vector((0,0,.8)),p+Vector((0,0,1.45)),.26,chalk);g.rod(p+Vector((0,0,1.45)),p+Vector((0,0,1.76)),.16,pine)
-g.done('Cimbra y cuadrilla',11,25)
+g.done('Cimbra y cuadrilla',11,22)
 for j in range(6):
  t=10+j*.6
  x,y,z=pt((j-3)*step,86,114,0)
@@ -436,12 +495,28 @@ def equipment(exc=True):
   g.box((-1.85,0,2.35),(4.8,2.7,1.77),gold);g.box((-1.85,0,3.22),(4.46,2.52,.33),earth)
  return g
 for i in range(3):
- o=equipment().done('Retroexcavadora',80,91)
+ o=equipment().done('Retroexcavadora',81,91)
  for j in range(6):move(o,80+j*2,(min(41,-49+max(0,j-1)*22),i*19-18,-1.63))
 for i in range(4):
- o=equipment(False).done('Transporte',80,91);o.rotation_euler.z=0
- move(o,80,(-56+i*2,-55+i*13,-1.61));move(o,91,(32+i*2,-55+i*13,-1.61))
+ o=equipment(False).done('Transporte',82,91);o.rotation_euler.z=0
+ move(o,82,(-50+i*.4,-49+i*11.5,-1.61));move(o,91,(32+i*2,-49+i*11.5,-1.61))
 # Engineering diorama above the pitch
+g=Mesh()
+for i in range(9):
+ angle=-.94+i*.093
+ x,y,z=pt(angle,113,139,-1.7)
+ g.rod((x,y,z),(x,y,-1.31),2.4,earth,18)
+ g.rod((x,y,z),(x,y,-1.12),1.3,con,18)
+ for j in range(8):
+  dx=cos(j*pi/4);dy=sin(j*pi/4)
+  g.rod((x+dx,y+dy,-1.2),(x+dx,y+dy,1.24),.06,steel)
+g.done('Obras perimetrales • posición indicativa',140)
+g=Mesh()
+g.box((0,0,-.4),(9,3,1.6),gold);g.box((-3,0,1),(2.1,2.8,1.8),glass)
+for i in range(5):g.rod((-3+i*1.55,-1.7,-.86),(-3+i*1.55,1.7,-.86),.8,black,12)
+g.rod((0,0,.3),(-21,0,43),.71,gold,8);g.rod((-21,0,43),(-21,0,35),.063,steel)
+g.rod((-21,0,35),(-21,0,34),.29,black)
+o=g.done('Grúa • apoyos temporarios',140);o.location=(115,-51,0)
 group('06 • Sección ampliada')
 H=800
 cutbg=mat('Estudio','19232f')
@@ -490,6 +565,13 @@ for i in range(7):
  o=g.done('Lluvia',109,117)
  for j in range(9):
   t=109+j+i/7;move(o,t,(0,0,H+5));move(o,t+.96,(0,0,H+1.28))
+for i in range(8):
+ g=Mesh();v=(-1)**i
+ g.rod((-.1,0,0),(.1,0,0),.044,cyan)
+ o=g.done('Flujo hacia cámaras',97.2+i*.52,120)
+ for j in range(6):
+  t=97.2+i*.52+j*4
+  for dt,x,z in [(0,1,-.3),(1,1,.165),(3.93,5,.165)]:move(o,t+dt,(v*x,-3,H+z))
 for i in range(10):
  g=Mesh()
  for j in [-1,1]:
@@ -529,16 +611,16 @@ shots=[
  (114,(-3,-19,6),(0,-23,10),(0,0,H+1)),
  (120,(0,-49,3),(17,-44,7),(0,62,11)),
  (125,(23,-168,196),(85,-128,182),(0,9,1)),
- (132,(-43,23,5),(-32,-1,3),(69,5,13)),
+ (132,(-57,9,8),(-49,-4,6),(63,0,11)),
  (138,(302,-245,255),(155,-372,286),(0,0,9))]
 for i,(t,p,q,target) in enumerate(shots):
  end=shots[i+1][0] if i+1<len(shots) else 150
  s.timeline_markers.new(str(t)+' s',frame=t*24+1)
  for tt,pos in [(t,p),(end-1/24,q)]:
   pos=Vector(pos);pos.z+=H if 91<=t<120 else 0
-  if t==86:target=(0 if tt==86 else 37,-17,1)
+  if t==86:target=(-3 if tt==86 else 36,-16,1)
   move(cam,tt,pos);key(cam,'rotation_euler',tt,(Vector(target)-pos).to_track_quat('-Z','Y').to_euler())
-for name,sec in [('Monumental_Historico',40),('Monumental_Ingenieria',113),('Monumental',139)]:
+for name,sec in [('Monumental_Historico',40),('Monumental_Ingenieria',113),('Monumental',144)]:
  s.frame_set(sec*24+1)
  for screen in b.data.screens:
   for ar in screen.areas:

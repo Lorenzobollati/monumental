@@ -1,1 +1,6 @@
-Investigación y placas locales en references. Ver INVESTIGACION.md y engineering/CORTE.md. Próximo paso: construir y validar escenas con Blender 5.3.1.
+# Recuperación del proyecto
+Trabajar desde Monumental. El modelo, la música y el piloto de prueba están hechos. Render nativo en curso con scripts/render.py master. Consultar panel.html y RENDER.json, verificar el pid con Get-Process y revisar checkpoints/run.log y checkpoints/error.log. No iniciar dos veces. Próximo paso al terminar el render: confirmar exportaciones y ejecutar python scripts/review.py documentary/Monumental_Master_1440p.mp4.
+
+Si se interrumpe sin procesos activos, ejecutar Reanudar.bat. Reutiliza cada JPG completo de checkpoints/qhd y recompone las películas y cortes. Si el problema es solo de edición, python scripts/finish.py master. El piloto de baja frecuencia se conserva como checkpoints/Pilot.mp4. No mezclar cuadros previos con cambios de cámara o malla. Usar una carpeta nueva para otra versión.
+
+Reconstruir.bat regenera los tres .blend y la partitura. Antes de usarlo guardar aparte los cambios manuales. Para distribuir ejecutar python scripts/sanitize.py, reabrir copias en checkpoints/public y comprobar que no queden rutas privadas. La versión de diciembre usa screen_1 y r4_0. Quedan fuera el techo y las pantallas futuras. Consultar INVESTIGACION.md y engineering/CORTE.md. No publicar referencias ni cachés.

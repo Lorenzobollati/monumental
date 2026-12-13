@@ -26,7 +26,7 @@ def check():
  gpu=subprocess.check_output(['nvidia-smi','--query-gpu=memory.free,temperature.gpu','--format=csv,noheader,nounits']).decode().splitlines()[0]
  v,temp=map(int,gpu.split(','))
  if temp>=87 or v<1000:
-  time.sleep(45);check()
+  time.sleep(20);check()
 def written(scene,*args):
  global count,last
  count+=1;now=time.time();i=scene.frame_current
@@ -46,3 +46,4 @@ while needed:
  b.ops.render.render(animation=True)
  if not all(valid(n) for n in range(startframe,end+1,step)):raise RuntimeError('Secuencia incompleta')
  needed=[n for n in needed if n>end]
+

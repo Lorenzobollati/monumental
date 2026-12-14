@@ -4,9 +4,9 @@ import json
 s=json.loads(Path('reports/stats.json').read_text('utf8'));assert s['frames']==3600
 url='https://lorenzobollati.github.io/monumental/'
 repo='https://github.com/Lorenzobollati/monumental'
-release=repo+'/releases/tag/v1.0.0'
-studies=repo+'/releases/tag/estudios-2026'
-direct=repo+'/releases/download/v1.0.0/'
+release=repo+'/releases/tag/v2.0.0'
+studies=repo+'/releases/tag/estudios-v2'
+direct=repo+'/releases/download/v2.0.0/'
 for en in (True,False):
  def pick(a,b):return a if en else b
  intro=pick('''In 1938 the north end of River Plate’s new stadium opened toward the river. Twenty years later the lower and middle tiers closed the gap. Look at the skyline. The upper stands only met in time for the 1978 World Cup.
@@ -34,6 +34,10 @@ El último tercio de la película cambia de escala. Desaparece la pista, baja la
 {pick('Compare the fixed camera with [historic views 3–8](https://www.estadiosdeargentina.com.ar/imagenes-antiguas-del-monumental/). The 2026 shot reflects the [December work reports](https://www.riverplate.com/expansion-updates-and-questions). The new roof is not shown as completed.', 'Compará la cámara fija con las [vistas de archivo 3 a 8](https://www.estadiosdeargentina.com.ar/imagenes-antiguas-del-monumental/). La imagen de 2026 recoge los [partes de diciembre](https://www.riverplate.com/expansion-updates-and-questions). El techado sigue en obra.')}
 
 ## {pick('The pitch section','El corte del campo')}
+
+![Movimiento de tierra](website/089.webp)
+
+{pick('The second cut follows a hydraulic excavator as it loads a truck. The machines and their trajectories are illustrative. [Surface maps and HDR sky](CREDITS.md) are packed in each study.', 'En el segundo corte la cámara sigue la carga de un camión volcador. Las máquinas y sus recorridos son ilustrativos. Cada estudio incluye los [mapas de superficie y el cielo HDR](CREDITS.md).')}
 
 ![SIS Air](website/112.webp)
 

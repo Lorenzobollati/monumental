@@ -14,8 +14,8 @@ def shorts(path,starts):
  cuts+=f',fade=out:st={dur-.55}:d=0.55[v];[0:a]atrim=start={150-dur}:duration={dur},asetpts=PTS-STARTPTS,afade=in:d=0.55[a]'
  run('ffmpeg','-v','error','-y','-i',master,'-filter_complex',cuts,'-map','[v]','-map','[a]','-c:v','libx264','-threads','8','-preset','veryfast','-crf','18','-c:a','aac','-b:a','224k','-movflags','+faststart',str(out/path))
  probe(out/path,dur*24)
-shorts('Trailer_30s.mp4',[1,31,47,58,108,145])
-shorts('Teaser_15s.mp4',[35,109,145])
+shorts('Trailer_30s.mp4',[31,47,58,86,108,145])
+shorts('Teaser_15s.mp4',[35,86,145])
 # Reframe raw QHD views so the original lower thirds are never clipped.
 inputs=[];fx=''
 for i,(sec,date) in enumerate([(36,'1938'),(110,'2021'),(145,'2026')]):

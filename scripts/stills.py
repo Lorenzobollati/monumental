@@ -5,7 +5,7 @@ out=Path('SOCIAL_MEDIA');out.mkdir(exist_ok=True)
 def frame(t):
  p=Path('checkpoints/qhd/f%04d.jpg'%(t*24+1))
  return p if p.exists() else Path('renders/%03d.jpg'%t)
-for t in [40,52,72,112,145]:shutil.copyfile(frame(t),out/f'Fotograma_{t}.jpg')
+for t in [40,52,72,89,112,145]:shutil.copyfile(frame(t),out/f'Fotograma_{t}.jpg')
 im=Image.open(frame(145)).convert('RGB')
 im.crop((0,160,2560,1280)).save(out/'Portada.jpg',quality=96)
 im=im.resize((1280,720));d=ImageDraw.Draw(im,'RGBA')

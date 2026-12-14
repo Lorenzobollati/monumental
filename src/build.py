@@ -60,6 +60,10 @@ gravel=mat('Grava','a0a099',14);pine=mat('Encofrado','ae7743',3);road=mat('Asfal
 water=mat('Río','537b84',.25);cyan=mat('Agua','39c9ff',0,.1,.9)
 gold=mat('Máquinas','f6a81c',0,.18);light=mat('Luminarias','fff2da',0,0,6)
 park=mat('Suelo','85905e',.12);pave=mat('Plaza','aba698',.42)
+def module(name):
+ path=root/'src'/(name+'.py')
+ exec(compile(path.read_text('utf-8-sig'),str(path),'exec'),globals())
+module('surfaces')
 class Mesh:
  def __init__(self):self.v=[];self.f=[];self.i=[];self.ms=[]
  def add(self,vs,fs,m):
@@ -105,19 +109,18 @@ for year,t,num in [(1935,0,110),(1958,48,180),(1978,60,270),(1995,71,210)]:
   m=random.choice([con,pave,stone,pine])
   g.box((x,y,h/2-2),(20,19,h),m)
   g.box((x,y,h-1.8),(21,20,.5),chalk)
-  for j in range(2,int(h),4):g.box((x,y,j-1),(20.1,19.1,1.3),glass)
+  g.box((x+4,y-3,h-.5),(5,6,2.45),stone)
+  for j in range(2,int(h),4):
+   g.box((x,y,j-1),(20.1,19.1,1.3),glass)
+   for k in range(-8,9,4):
+    if t>50 and random.random()<.38:
+     g.box((x+k,y,j-.96),(2.3,19.2,1.1),night)
+     g.box((x,y+k,j-.96),(20.2,2.1,1.1),night)
+  for k in range(-9,10,4):
+   g.box((x+k,y,h/2-2),(.58,19.36,h),m)
+   g.box((x,y+k,h/2-2),(20.36,.58,h),m)
  g.done('Tejido '+str(year),t)
 leaf=[mat('Copa',c) for c in ('3e6139','5a7334','324f35','788344')]
-g=Mesh()
-for i in range(2700):
- x=R(-480,480);y=R(-410,410)
- if math.hypot(x,y)<145 or abs(y+148)<12 or abs(x+.42*y+154)<15 or (105<x<275 and -130<y<130):continue
- h=R(4,11);g.rod((x,y,-2),(x,y,h*.62),.32,pine,5)
- m=random.choice(leaf)
- for j in range(2):
-  p=Vector((x+R(-1,1),y+R(-1,1),h*.54+j*1.4));r=R(1.6,3.8)
-  g.add([tuple(p+Vector((r*cos(k*tau/7),r*sin(k*tau/7),R(-.5,.5)))) for k in range(7)]+[tuple(p+Vector((0,0,r*1.23))),tuple(p-Vector((0,0,r)))],[(k,(k+1)%7,7) for k in range(7)]+[((k+1)%7,k,8) for k in range(7)],m)
-g.done('Arboleda')
 g=Mesh()
 for i in range(490):
  x=random.randrange(-24,25)*13;y=random.randrange(-24,25)*13
@@ -147,6 +150,7 @@ for x,y,w,d,h in [(140,-89,72,59,13),(204,62,35,67,9),(188,-61,17,86,10),(160,39
  for z in range(1,h-1,3):g.box((x,y,z),(w+.2,d+.2,1.7),glass)
 g.box((224,-26,-1.73),(24,54,.3),water)
 g.done('Club y pabellones universitarios • contexto',60)
+module('city')
 group('01 • Terraplén y pista')
 g=Mesh()
 for i in range(120):
@@ -168,8 +172,7 @@ for i in range(128):
  a=tau*i/128;d=tau*(i+1)/128
  panel(g,a,d,.1,.1,.06,53,90,.06,1.7,grass)
 g.done('Óvalo de césped',33,82)
-for i in range(25):
- g=Mesh();g.box(((i-12)*4.2,0,-.86),(4.2,115,1.8),earth);g.done('Suelo anterior',7+i*.1,82+i*.24)
+
 def pitch(a,e,z):
  g=Mesh()
  for i in range(18):g.box((0,(i-8.5)*111/18,z-.05),(74,111/18,.1),[grass,lime][i%2])
@@ -480,26 +483,7 @@ for j in range(6):
  o=box('Hormigonado',(x,y,0),(1.07,1.38,1),stone,t,t+2.5)
  key(o,'scale',t,(1,1,.2));key(o,'scale',t+2.5,(1,1,19))
  move(o,t,(x,y,-1));move(o,t+2.5,(x,y,8.5))
-def equipment(exc=True):
- g=Mesh()
- for side in [-1,1]:
-  for x in [-2,-1,1.7]:g.rod((x,side,0.64),(x,side*1.44,.64),.62,black,12)
-  if exc:g.box((0,side*1.2,.61),(5,.55,1.07),black)
- g.box((0,0,1.32),(5.4,2.6,.45),steel);g.box((1.6,0,2.23),(1.92,2.66,1.7),gold)
- g.box((1.72,0,2.72),(1.82,2.71,.88),glass);g.box((1.6,0,3.26),(2,2.75,.15),gold)
- if exc:
-  g.box((-1,0,2),(3.2,2.5,1.16),gold)
-  g.rod((1.8,-1,2),(4,-1,5),.34,gold);g.rod((4,-1,5),(6,-1,1),.28,gold)
-  g.rod((2.3,-1,2),(4,-1,4.7),.13,steel);g.box((5.7,-1,.8),(1.2,1.5,1.1),steel)
- else:
-  g.box((-1.85,0,2.35),(4.8,2.7,1.77),gold);g.box((-1.85,0,3.22),(4.46,2.52,.33),earth)
- return g
-for i in range(3):
- o=equipment().done('Retroexcavadora',81,91)
- for j in range(6):move(o,80+j*2,(min(41,-49+max(0,j-1)*22),i*19-18,-1.63))
-for i in range(4):
- o=equipment(False).done('Transporte',82,91);o.rotation_euler.z=0
- move(o,82,(-50+i*.4,-49+i*11.5,-1.61));move(o,91,(32+i*2,-49+i*11.5,-1.61))
+module('equipment')
 # Engineering diorama above the pitch
 g=Mesh()
 for i in range(9):
@@ -604,7 +588,7 @@ shots=[
  (64,(-83,-378,246),(139,-359,248),(0,0,7)),
  (74,(5,-53,3),(-14,-40,8),(0,85,20)),
  (80,(113,-144,162),(47,-89,98),(0,0,0)),
- (86,(16,-36,9),(52,-40,10),(19,-12,1)),
+ (86,(17,-13,4.4),(19,-8,3.5),(1.5,1.7,1.05)),
  (91,(6,-23,11),(3,-21,7),(0,0,H+1)),
  (99,(3,-21,7),(-2,-18,4),(0,0,H+.8)),
  (107,(-2,-18,4),(-3,-19,6),(0,0,H+.8)),
@@ -618,8 +602,9 @@ for i,(t,p,q,target) in enumerate(shots):
  s.timeline_markers.new(str(t)+' s',frame=t*24+1)
  for tt,pos in [(t,p),(end-1/24,q)]:
   pos=Vector(pos);pos.z+=H if 91<=t<120 else 0
-  if t==86:target=(-3 if tt==86 else 36,-16,1)
+  if t==86:target=(3.5,1,1.1) if tt==86 else (2,3.7,1.08)
   move(cam,tt,pos);key(cam,'rotation_euler',tt,(Vector(target)-pos).to_track_quat('-Z','Y').to_euler())
+module("photography")
 for name,sec in [('Monumental_Historico',40),('Monumental_Ingenieria',113),('Monumental',144)]:
  s.frame_set(sec*24+1)
  for screen in b.data.screens:

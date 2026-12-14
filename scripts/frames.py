@@ -7,7 +7,7 @@ step=6 if draft else 1
 tag='pilot' if draft else 'qhd'
 folder=Path('checkpoints',tag).resolve();folder.mkdir(exist_ok=True,parents=True)
 s.render.resolution_percentage=50 if draft else 100
-s.eevee.taa_render_samples=2 if draft else 8
+s.eevee.taa_render_samples=2 if draft else 12
 s.render.filepath=str(folder/'f####')
 s.render.image_settings.quality=93 if draft else 99
 s.frame_step=step

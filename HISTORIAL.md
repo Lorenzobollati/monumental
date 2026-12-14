@@ -7,3 +7,4 @@
 - 17:15 — recarga desde el cuadro 281 tras actualizar el desmontaje de Sívori con el parte oficial de diciembre.
 - 17:18 — recarga desde el 513 tras revisar foto de 1978 y entrevista de Aslan. Inspección de rutas y apertura de los tres editables de distribución.
 - 17:19 — alta del repositorio público independiente.
+13/12/2026 · Segunda sesión desde las 21:07. Materiales, iluminación, suelo, maquinaria y cámara de obra. Se separaron los cuadros de la primera edición. Ver informes de las dos pruebas de aspecto.

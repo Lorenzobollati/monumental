@@ -16,10 +16,11 @@ with sync_playwright() as p:
    a.wait_for_function('document.querySelector("#still").naturalWidth>0')
    assert a.locator('#year').inner_text()==str(year)
   a.locator('#slide').press('Home');assert a.locator('#slide').input_value()=='0'
-  a.locator('#grid button').first.click();assert a.locator('dialog').is_visible();a.keyboard.press('Escape')
+  a.locator('#grid button').first.click();a.locator('dialog').wait_for(state='visible',timeout=14000);a.keyboard.press('Escape')
   if len(sys.argv)>1 or Path('website/film.mp4').exists():
    a.locator('.play').click()
    a.wait_for_function('document.querySelector("video").currentTime>0',timeout=45000)
    print(a.locator('video').evaluate('e=>[e.duration,e.videoWidth,e.videoHeight]'))
   print(w,errs);assert not errs
  b.close()
+

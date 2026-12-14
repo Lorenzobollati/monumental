@@ -25,9 +25,11 @@ fx+="[v0][v1][v2]concat=n=3:v=1:a=0,drawtext=fontfile='C\\:/Windows/Fonts/arialb
 vp=out/'Vertical_15s.mp4'
 run('ffmpeg','-v','error','-y',*inputs,'-ss','135','-i','audio/Ventana.wav','-filter_complex',fx,'-map','[v]','-map','3:a','-af','volume=-3.5dB,afade=in:d=0.55','-t','15','-c:v','libx264','-threads','6','-crf','18','-preset','veryfast','-pix_fmt','yuv420p','-c:a','aac','-b:a','224k','-movflags','+faststart',str(vp))
 probe(vp,360)
+run(sys.executable,'scripts/timestamps.py')
 x=out/'Monumental_X_138s.mp4'
 encode(['-i',master],x,'setpts=PTS*138/150,fps=24,scale=1920:1080',20,'veryfast',['-af','atempo=1.086956522','-t','138','-maxrate','16M','-bufsize','24M'])
 assert x.stat().st_size<512000000
 probe(x,3312)
+
 
 

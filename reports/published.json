@@ -1,0 +1,21 @@
+{
+  "site": "https://lorenzobollati.github.io/monumental/",
+  "repository": "https://github.com/Lorenzobollati/monumental",
+  "verified": {
+    "estudios-2026": [
+      "Monumental.blend",
+      "Monumental_Historico.blend",
+      "Monumental_Ingenieria.blend"
+    ],
+    "v1.0.0": [
+      "Monumental_Fotogramas.zip",
+      "Monumental_Master_1440p.mp4",
+      "Monumental_Preview_720p.mp4",
+      "Monumental_Social_1440p.mp4",
+      "Monumental_X_138s.mp4",
+      "Teaser_15s.mp4",
+      "Trailer_30s.mp4",
+      "Vertical_15s.mp4"
+    ]
+  }
+}

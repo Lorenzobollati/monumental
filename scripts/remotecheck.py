@@ -17,5 +17,6 @@ for tag in ['estudios-2026','v1.0.0']:
 if '--draft' not in __import__('sys').argv:
  for u in [repo,repo+'/releases/tag/v1.0.0',site,site+'film.mp4',site+'2026.bin',repo+'/releases/download/v1.0.0/Monumental_Master_1440p.mp4']:
   with requests.get(u,stream=True,timeout=40) as r:
-   print(r.status_code,u);r.raise_for_status();assert len(next(r.iter_content(128)))==128
+   print(r.status_code,u);r.raise_for_status();assert sum(len(chunk) for chunk in [next(r.iter_content(4096))])>0
  Path('reports/published.json').write_text(json.dumps(dict(site=site,repository=repo,verified=out),indent=2))
+

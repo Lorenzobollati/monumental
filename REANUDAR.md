@@ -1,8 +1,9 @@
-# Estado recuperable
-Las tres escenas de Blender y los 3.600 cuadros nativos se encuentran completos. Las escenas públicas ya pasaron la limpieza de rutas y la verificación de hash. El render tardó 51 min 55 s con las recargas. El máster verificado es documentary/Monumental_Master_1440p.mp4. La partitura original es audio/Ventana.wav. No se usan voces ni subtítulos.
+# Segunda edición · 13/12/2026
 
-La edición se realiza con scripts/finish.py master. Revisar checkpoints/run.log y checkpoints/error.log antes de iniciar cualquier otra ejecución. Si el máster está completo y el fallo se limita a cortes promocionales, usar python scripts/social.py, luego python scripts/review.py documentary/Monumental_Master_1440p.mp4 y python scripts/deliver.py. El sitio está en website y las copias de distribución en checkpoints/public. La página se publica desde la raíz de gh-pages.
+El lote local terminó y los 3.600 cuadros están en checkpoints/qhd. El máster es documentary/Monumental_Master_1440p.mp4. La partitura instrumental se genera con audio/score.py. El primer corte quedó separado en checkpoints/v1 y en las carpetas con sufijo _v1. Se conservan ambos pilotos en checkpoints/Pilot.mp4 y checkpoints/Pilot2.mp4.
 
-Para rehacer la obra desde cero usar una copia limpia y Reconstruir.bat. Para recuperar cuadros de la misma versión usar Reanudar.bat sin otro proceso de render activo. No mezclar geometrías con cachés anteriores. Consultar docs/BUILD.md. El piloto temporal de cuatro exposiciones por segundo queda en checkpoints/Pilot.mp4 para comparación interna.
-
-La reconstrucción utiliza la última actualización comprobada del 2 de diciembre. No se completaron en pantalla techo ni quinta bandeja. Si se consigue el legajo original, el siguiente refinamiento sería ajustar las secciones y apoyos aproximados en src/build.py. Todos los materiales de archivo son solo para consulta local.
+- Último proceso de render finalizado. Registros en checkpoints/master2.log y checkpoints/master2_error.log. RENDER.json corresponde a la segunda edición.
+- Reanudar.bat recupera cuadros pendientes de la misma edición. Para cambiar geometría, materiales o cámara usar una copia limpia y Reconstruir.bat antes de Renderizar.bat. [Configuración](docs/BUILD.md).
+- Para montar con los cuadros actuales, ejecutar python scripts/finish.py master. Para regenerar cortes, python scripts/social.py. Para comprobar y empaquetar, python scripts/deliver.py y python scripts/sanitize.py. Verificar con python scripts/audit.py antes de publicar.
+- Enlaces de distribución en README.es.md. Se puede repetir la comparación de hashes de GitHub con python scripts/remotecheck.py. La página se publica desde la raíz de gh-pages.
+- El cierre refleja el parte del 2 de diciembre. Si se obtiene el legajo ejecutivo original, contrastar perfiles y soportes antes de una revisión posterior. El archivo histórico se conserva para consulta privada.

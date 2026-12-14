@@ -1,2 +1,3 @@
-# Estado de producción
-Máster EEVEE terminado en 2560 × 1440 y 24 fps. Duración 150 s. Los 3.600 cuadros se generaron localmente. Informe de rendimiento en reports/RENDIMIENTO.md. Las copias de los tres estudios editables se publicaron en [GitHub Releases](https://github.com/Lorenzobollati/monumental/releases/tag/estudios-2026). El archivo de consulta histórica no forma parte del repositorio. El proyecto es una reconstrucción interpretativa con corte documental al 2/12/2026.
+# Segunda edición
+Película de 150 s. EEVEE a 2560 × 1440 nativos y 24 fps. Se completaron 3.600 imágenes, el máster y los cortes promocionales. [Mediciones](reports/RENDIMIENTO.md) · [Control de imagen](reports/QA.md) · [Estudios editables](https://github.com/Lorenzobollati/monumental/releases/tag/estudios-v2).
+La obra de 2026 se representa hasta la información verificada del 2 de diciembre. La maquinaria, sus recorridos y buena parte del entorno son interpretativos.

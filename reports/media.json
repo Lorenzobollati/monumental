@@ -1,7 +1,7 @@
 {
   "Monumental_Master_1440p.mp4": {
-    "bytes": 611417987,
-    "sha256": "f214c59a9acb0c702228fab2c8850e2c950479082cfe6e921d57ccf37aa39bcb",
+    "bytes": 568297286,
+    "sha256": "79b82c22548282a233a2e5bf36bb521d6d6f0b1e0dfd67ddb5ba6b540580e0f7",
     "video": {
       "codec_name": "h264",
       "width": 2560,
@@ -21,8 +21,8 @@
     }
   },
   "Monumental_Social_1440p.mp4": {
-    "bytes": 209916033,
-    "sha256": "9abd6792a48c5fc80129770e86abe2fb2ff725dcbd6c72591263bc3120c12c5c",
+    "bytes": 174343145,
+    "sha256": "3a184f70858604b611579c3dadf9312d29218b88c0f0ac539932eed6dd0d45ce",
     "video": {
       "codec_name": "h264",
       "width": 2560,
@@ -42,8 +42,8 @@
     }
   },
   "Monumental_Sin_Narracion_1440p.mp4": {
-    "bytes": 611417987,
-    "sha256": "f214c59a9acb0c702228fab2c8850e2c950479082cfe6e921d57ccf37aa39bcb",
+    "bytes": 568297286,
+    "sha256": "79b82c22548282a233a2e5bf36bb521d6d6f0b1e0dfd67ddb5ba6b540580e0f7",
     "video": {
       "codec_name": "h264",
       "width": 2560,
@@ -63,8 +63,8 @@
     }
   },
   "Monumental_Preview_720p.mp4": {
-    "bytes": 27047769,
-    "sha256": "8b24f88133c556e561b62a168eaf31aa5a63f6ca15a0b7be6fb105a02c3a08aa",
+    "bytes": 28265913,
+    "sha256": "09e4a79495a1dbeba5e9debfd80920f98a37c474ec81c48b89e9a770da6bbb70",
     "video": {
       "codec_name": "h264",
       "width": 1280,
@@ -84,8 +84,8 @@
     }
   },
   "Trailer_30s.mp4": {
-    "bytes": 25676797,
-    "sha256": "2f99c3f7c70631398cd9f4ea93fa287ff301fad8db535f8620ceb28c63655d79",
+    "bytes": 26142419,
+    "sha256": "d78e3a9f4dedf9196454a05c1d3f9a24b74649120e38b21bd472e87709e675f5",
     "video": {
       "codec_name": "h264",
       "width": 1920,
@@ -105,8 +105,8 @@
     }
   },
   "Teaser_15s.mp4": {
-    "bytes": 16548770,
-    "sha256": "83a4d1f4bba4b0487d98862ed37d0c283378ada8caafd906a3e8cc564d15fb04",
+    "bytes": 15835682,
+    "sha256": "a6169426d1a68123aeae6c12ea88f2e6162bb3a35b688a42b30e1cfa7876fd22",
     "video": {
       "codec_name": "h264",
       "width": 1920,
@@ -126,8 +126,8 @@
     }
   },
   "Vertical_15s.mp4": {
-    "bytes": 15318489,
-    "sha256": "0b206971eb20a6b5d63f3bdc942360bb3f5efbda0be75dfe0977f7295a8fb54e",
+    "bytes": 12306483,
+    "sha256": "85ff699d7143e04f0c94581d2bb86866d39794cd8d1736b727343ffebd3e38e9",
     "video": {
       "codec_name": "h264",
       "width": 810,
@@ -147,8 +147,8 @@
     }
   },
   "Monumental_X_138s.mp4": {
-    "bytes": 93243923,
-    "sha256": "303583c2a23b7f5bc1994b8b17a234ecb13b739f7dc619070a032af38c6d2ee2",
+    "bytes": 87215567,
+    "sha256": "93ddadbde9ea57a9ce8b3f5a38bf8c9e5f92ebf01234b8f7d4cea9b781673a67",
     "video": {
       "codec_name": "h264",
       "width": 1920,

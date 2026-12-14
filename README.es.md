@@ -5,7 +5,7 @@
 
 **Lorenzo Bollati** · Buenos Aires · 02:30 · 1440p · 24 fps · [English](README.md)
 
-[**Ver película**](https://lorenzobollati.github.io/monumental/#film)　 /　 [**Máster y cortes**](https://github.com/Lorenzobollati/monumental/releases/tag/v1.0.0)　 /　 [**Blender**](https://github.com/Lorenzobollati/monumental/releases/tag/estudios-2026)　 /　 [**Explorar en 3D**](https://lorenzobollati.github.io/monumental/#study)
+[**Ver película**](https://lorenzobollati.github.io/monumental/#film)　 /　 [**Máster y cortes**](https://github.com/Lorenzobollati/monumental/releases/tag/v2.0.0)　 /　 [**Blender**](https://github.com/Lorenzobollati/monumental/releases/tag/estudios-v2)　 /　 [**Explorar en 3D**](https://lorenzobollati.github.io/monumental/#study)
 
 En 1938, la cabecera norte del nuevo estadio de River dejaba ver el río. Veinte años después, la baja y la media cerraron el hueco. Mirá el borde superior. Los dos extremos recién se encontraron para el Mundial de 1978.
 
@@ -21,6 +21,10 @@ Compará la cámara fija con las [vistas de archivo 3 a 8](https://www.estadiosd
 
 ## El corte del campo
 
+![Movimiento de tierra](website/089.webp)
+
+En el segundo corte la cámara sigue la carga de un camión volcador. Las máquinas y sus recorridos son ilustrativos. Cada estudio incluye los [mapas de superficie y el cielo HDR](CREDITS.md).
+
 ![SIS Air](website/112.webp)
 
 La cancha bajó 1,80 m y se excavó hasta 3 m por debajo del césped anterior. La grava y los tubos ranurados recogen el agua de la napa y la conducen a dos cámaras. Otra red drena y airea las raíces. El corte amplía la separación entre capas y simplifica el recorrido del agua. [Ficha técnica](engineering/CORTE.md).
@@ -31,7 +35,7 @@ Codex asistió en la investigación y programación procedural. Las memorias de 
 
 | Cuadros | Tiempo de render | Media por cuadro | Sesión hasta el control |
 |---:|---:|---:|---:|
-| 3 600 | 0:51:55 | 0.865 s | 1:11:57 |
+| 3 600 | 0:52:21 | 0.873 s | 1:19:02 |
 
 La medición incluye pausas y recargas. La sesión incluye el cómputo desatendido.
 
@@ -41,4 +45,4 @@ Descargá un archivo de los estudios, abrilo en Blender y recorré la línea de 
 
 [![Hoja de contacto](reports/final.jpg)](https://lorenzobollati.github.io/monumental/)
 
-[MP4 / QHD](https://github.com/Lorenzobollati/monumental/releases/download/v1.0.0/Monumental_Master_1440p.mp4) · [MP4 / 720p](https://github.com/Lorenzobollati/monumental/releases/download/v1.0.0/Monumental_Preview_720p.mp4) · [JPEG / QHD](https://github.com/Lorenzobollati/monumental/releases/download/v1.0.0/Monumental_Fotogramas.zip)
+[MP4 / QHD](https://github.com/Lorenzobollati/monumental/releases/download/v2.0.0/Monumental_Master_1440p.mp4) · [MP4 / 720p](https://github.com/Lorenzobollati/monumental/releases/download/v2.0.0/Monumental_Preview_720p.mp4) · [JPEG / QHD](https://github.com/Lorenzobollati/monumental/releases/download/v2.0.0/Monumental_Fotogramas.zip)

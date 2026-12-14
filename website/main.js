@@ -19,7 +19,7 @@ const stages=[
 [1958,'052','La transferencia de Omar Sívori ayuda a financiar la baja y la media en la cabecera que hoy lleva su nombre.','Omar Sívori’s transfer helps fund the lower and middle tiers at the end that now bears his name.'],
 [1978,'064','La Almirante Brown Alta completa el anillo para el Mundial. Sobre la cabecera se eleva el marcador.','The Almirante Brown upper tier completes the ring for the World Cup. A scoreboard rises above the north end.'],
 [1998,'071','El estudio de Aslan y Ezcurra vuelve a intervenir en los palcos y el estacionamiento cubierto.','The Aslan and Ezcurra practice returns to work on hospitality boxes and covered parking.'],
-[2020,'084','Se retira la pista y empieza el movimiento de unos 35.000 metros cúbicos de material.','The track comes out. Crews excavate about 35,000 cubic metres of material.'],
+[2020,'089','Se retira la pista y empieza el movimiento de unos 35.000 metros cúbicos de material.','The track comes out. Crews excavate about 35,000 cubic metres of material.'],
 [2023,'128','Primero se habilitan Sívori, Centenario y San Martín inferiores. En junio se suma Belgrano.','The new lower sections of Sívori, Centenario and San Martín open first. Belgrano follows in June.'],
 [2025,'139','Con la unión de pases de las altas y la renovación de butacas, River informa un aforo de 85.018.','After linking the upper tiers and replacing seats, River reports a capacity of 85,018.'],
 [2026,'145','Diciembre. Continúan las fundaciones y el desarme de la pantalla de Sívori. El techo sigue en obra.','December. Foundation work and the dismantling of the Sívori screen continue. The roof is still under construction.']]
@@ -34,7 +34,7 @@ if(location.hash==='#en')lang='en'
 translate()
 $('#slide').oninput=e=>$('.pair').style.setProperty('--x',e.target.value+'%')
 $('.play').onclick=()=>{$('video').play().catch(()=>{})}
-for(let f of ['013','028','040','058','072','078','084','104','112','128','134','149']){
+for(let f of ['013','028','040','058','072','078','089','104','112','128','134','149']){
  const a=document.createElement('button'),im=document.createElement('img');im.src=f+'.webp';im.loading='lazy';im.alt='Monumental · '+f+' s';a.append(im);$('#grid').append(a);a.onclick=()=>{$('dialog img').src=im.src;$('dialog').showModal()}
 }
 $('#close').onclick=()=>$('dialog').close()
@@ -44,5 +44,5 @@ $('dialog').onclick=e=>{if(e.target===$('dialog'))$('dialog').close()}
 $('#load').onclick=async()=>{
  $('#load').textContent='…'
  try{await import('./explore.js');$('#tools').hidden=false}
- catch(e){$('#viewport').innerHTML='<a href="https://github.com/Lorenzobollati/monumental/releases/tag/estudios-2026">Blender ↗</a>'}
+ catch(e){$('#viewport').innerHTML='<a href="https://github.com/Lorenzobollati/monumental/releases/tag/estudios-v2">Blender ↗</a>'}
 }

@@ -8,3 +8,4 @@
 - 17:18 — recarga desde el 513 tras revisar foto de 1978 y entrevista de Aslan. Inspección de rutas y apertura de los tres editables de distribución.
 - 17:19 — alta del repositorio público independiente.
 13/12/2026 · Segunda sesión desde las 21:07. Materiales, iluminación, suelo, maquinaria y cámara de obra. Se separaron los cuadros de la primera edición. Ver informes de las dos pruebas de aspecto.
+13/12/2026 · 21:21–22:13. Render definitivo II completado en 52 min 21 s. Máster de 568.297.286 bytes. Se decodificaron los 3.600 cuadros y se verificaron ocho salidas locales.
